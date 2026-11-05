@@ -26,19 +26,28 @@ body{
   font-family:Georgia, serif;
   overflow-x:hidden;
 }
+
 /* Fix URL's */
 a{
   text-decoration:none;
 }
-	
+
+:root {
+  /* Desktop geometry offsets */
+  --card-margin-top: 24px;
+  --card-padding-top: 16px;
+  --card-border-top: 4px;
+  --name-bar-height: 88px;
+  --type-line-height: 66px;
+}
+
 /* =========================
    CARD WRAPPER
 ========================= */
 
 .mtg-card{
   width:min(92vw, 920px);
-
-  margin:30px auto;
+  margin:var(--card-margin-top) auto 30px auto;
 
   background:
     linear-gradient(
@@ -51,8 +60,7 @@ a{
     );
 
   border-radius:36px;
-
-  padding:16px;
+  padding:var(--card-padding-top) 16px 16px 16px;
 
   box-shadow:
     0 0 0 4px #2b1908,
@@ -63,7 +71,7 @@ a{
 .card-inner{
   overflow:hidden;
   border-radius:26px;
-  border:4px solid #2d1a08;
+  border:var(--card-border-top) solid #2d1a08;
   background:#ead7aa;
 }
 
@@ -76,7 +84,7 @@ a{
   top:0;
   z-index:100;
 
-  height:88px;
+  height:var(--name-bar-height);
 
   display:flex;
   align-items:center;
@@ -95,7 +103,7 @@ a{
 }
 
 .card-name{
-  font-size:clamp(1.5rem,3vw,2.5rem);
+  font-size:clamp(1.25rem, 2.5vw, 2.3rem);
   font-weight:bold;
   color:#221408;
 }
@@ -124,12 +132,21 @@ a{
 }
 
 /* =========================
-   HERO
+   HERO / ARTWORK FOCUS
 ========================= */
 
 .hero{
   position:relative;
-  height:100vh;
+  /* Fills screen minus margins, card borders, top bar, and type-line */
+  height: calc(
+    100dvh - 
+    var(--card-margin-top) - 
+    var(--card-padding-top) - 
+    var(--card-border-top) - 
+    var(--name-bar-height) - 
+    var(--type-line-height)
+  );
+  min-height:300px;
   overflow:hidden;
 }
 
@@ -139,8 +156,8 @@ a{
 
   background:
     linear-gradient(
-      rgba(0,0,0,.15),
-      rgba(0,0,0,.45)
+      rgba(0,0,0,.08),
+      rgba(0,0,0,.35)
     ),
     url("./img/mtg.gif");
 
@@ -157,63 +174,56 @@ a{
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-end;
 
   text-align:center;
-
   color:white;
-
-  padding:40px;
+  padding:20px;
 }
 
 .hero h1{
-  font-size:clamp(3rem,8vw,6rem);
+  font-size:clamp(2.5rem, 6vw, 4.5rem);
   line-height:.95;
-
-  text-shadow:
-    0 10px 25px rgba(0,0,0,.8);
+  text-shadow: 0 4px 18px rgba(0,0,0,.9);
 }
 
 .hero-sub{
-  margin-top:25px;
-
-  padding:14px 24px;
+  margin-top:14px;
+  padding:10px 20px;
 
   border-radius:999px;
-
-  background:rgba(0,0,0,.35);
-
+  background:rgba(0,0,0,.45);
   backdrop-filter:blur(10px);
-
   border:1px solid rgba(255,255,255,.2);
 
-  letter-spacing:2px;
+  letter-spacing:1.5px;
   text-transform:uppercase;
-
-  font-size:.95rem;
+  font-size:.85rem;
 }
 
 .scroll{
-  position:absolute;
-  bottom:30px;
-
-  letter-spacing:3px;
+  margin-top:16px;
+  margin-bottom:6px;
+  letter-spacing:2px;
   text-transform:uppercase;
-  font-size:.85rem;
+  font-size:.75rem;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
 
   animation:bounce 2s infinite;
 }
 
 /* =========================
-   TYPE LINE
+   TYPE LINE (PINNED AT BOTTOM)
 ========================= */
 
 .type-line{
-  padding:18px 26px;
+  height:var(--type-line-height);
+  display:flex;
+  align-items:center;
+  padding:0 26px;
 
-  font-size:1.7rem;
+  font-size:clamp(1.15rem, 2vw, 1.6rem);
   font-weight:bold;
-
   color:#231509;
 
   background:
@@ -243,15 +253,10 @@ a{
 
 .rules::before{
   content:"";
-
   position:absolute;
   inset:0;
-
-  background-image:
-    radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px);
-
+  background-image:radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px);
   background-size:22px 22px;
-
   pointer-events:none;
 }
 
@@ -264,16 +269,13 @@ a{
   font-size:2.6rem;
   font-weight:bold;
   color:#24160b;
-
   margin-bottom:45px;
 }
 
 .ability{
   margin-bottom:38px;
-
   font-size:1.7rem;
   line-height:1.6;
-
   color:#24160b;
 }
 
@@ -283,9 +285,7 @@ a{
 
 .project{
   margin-top:45px;
-
   padding:28px;
-
   border-radius:20px;
 
   background:
@@ -310,7 +310,6 @@ a{
   min-width:72px;
   width:72px;
   height:72px;
-
   border-radius:18px;
 
   display:flex;
@@ -325,13 +324,11 @@ a{
     );
 
   border:2px solid rgba(255,255,255,.15);
-
   box-shadow:
     inset 0 1px 2px rgba(255,255,255,.1),
     0 5px 12px rgba(0,0,0,.25);
 
   color:#f2d487;
-
   font-size:1.8rem;
 }
 
@@ -342,9 +339,7 @@ a{
 .project-title{
   font-size:2rem;
   font-weight:bold;
-
   margin-bottom:14px;
-
   color:#2a1709;
 }
 
@@ -354,35 +349,13 @@ a{
   color:#382113;
 }
 
-/* MOBILE */
-
-@media(max-width:768px){
-
-  .project{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .project-icon{
-    width:58px;
-    height:58px;
-    min-width:58px;
-
-    font-size:1.4rem;
-  }
-}
-
 /* FLAVOR */
 
 .flavor{
   margin-top:70px;
-
   text-align:center;
-
   font-style:italic;
-
   font-size:2rem;
-
   color:#5a3212;
 }
 
@@ -392,7 +365,6 @@ a{
 
 .footer{
   padding:30px;
-
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -415,7 +387,6 @@ a{
 .pt{
   width:140px;
   height:90px;
-
   border-radius:18px;
 
   display:flex;
@@ -424,7 +395,6 @@ a{
 
   font-size:3rem;
   font-weight:bold;
-
   color:#231509;
 
   background:
@@ -442,17 +412,14 @@ a{
 ========================= */
 
 @keyframes bounce{
-
   0%,20%,50%,80%,100%{
     transform:translateY(0);
   }
-
   40%{
-    transform:translateY(-10px);
+    transform:translateY(-8px);
   }
-
   60%{
-    transform:translateY(-5px);
+    transform:translateY(-4px);
   }
 }
 
@@ -462,48 +429,93 @@ a{
 
 @media(max-width:768px){
 
+  :root {
+    --card-margin-top: 10px;
+    --card-padding-top: 10px;
+    --card-border-top: 3px;
+    --name-bar-height: 68px;
+    --type-line-height: 52px;
+  }
+
   .mtg-card{
-    width:100%;
-    margin:0;
-    border-radius:0;
+    width:calc(100vw - 12px);
+    margin:var(--card-margin-top) auto 20px auto;
+    border-radius:24px;
+    padding:var(--card-padding-top) 10px 10px 10px;
+    box-shadow:
+      0 0 0 2px #2b1908,
+      0 0 0 4px #7b562c;
   }
 
   .card-inner{
-    border-radius:0;
+    border-radius:18px;
+    border-width:var(--card-border-top);
   }
 
   .name-bar{
-    padding:0 14px;
-    height:72px;
+    padding:0 12px;
+    height:var(--name-bar-height);
+  }
+
+  .card-name{
+    font-size:1.15rem;
   }
 
   .mana{
-    width:34px;
-    height:34px;
-    font-size:.9rem;
+    width:32px;
+    height:32px;
+    font-size:.85rem;
+  }
+
+  .hero{
+    height: calc(
+      100dvh - 
+      var(--card-margin-top) - 
+      var(--card-padding-top) - 
+      var(--card-border-top) - 
+      var(--name-bar-height) - 
+      var(--type-line-height)
+    );
+  }
+
+  .type-line{
+    height:var(--type-line-height);
+    padding:0 12px;
+    font-size:0.95rem;
+  }
+
+  .project{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .project-icon{
+    width:54px;
+    height:54px;
+    min-width:54px;
+    font-size:1.3rem;
   }
 
   .rules{
-    padding:45px 20px 40px;
+    padding:40px 16px 36px;
   }
 
   .ability{
-    font-size:1.2rem;
+    font-size:1.15rem;
   }
 
   .project-title{
-    font-size:1.5rem;
+    font-size:1.4rem;
   }
 
   .project-text{
-    font-size:1rem;
+    font-size:0.95rem;
   }
 
   .footer{
     flex-direction:column;
     gap:20px;
   }
-
 }
 
 </style>
@@ -516,59 +528,42 @@ a{
   <div class="card-inner">
 
     <!-- TOP BAR -->
-
     <div class="name-bar">
-
       <div class="card-name">
         Sarimoko, Psychedelic Sage
       </div>
 
       <div class="mana-group">
         <div class="mana">2</div>
-        <!--<div class="mana">🟢</div>
-        <div class="mana">🔵</div>-->
         <div class="mana">🔴</div>
         <div class="mana">⚪️</div>
         <div class="mana">⚫️</div>
       </div>
-
     </div>
 
-    <!-- HERO -->
-
+    <!-- HERO / ARTWORK -->
     <section class="hero">
-
       <div class="hero-bg"></div>
 
       <div class="hero-content">
-
-        <h1>
-          サリモコ
-        </h1>
-
+        <h1>サリモコ</h1>
         <div class="hero-sub">
           sa·ri·mo·ko <br> sawr-ee-moh-koh<br>
-			noun | A dude from California.
+          noun | A dude from California.
         </div>
-
         <div class="scroll">
           Scroll to Reveal Abilities ↓
         </div>
-
       </div>
-
     </section>
 
-    <!-- TYPE LINE -->
-
+    <!-- TYPE LINE (PINNED AT BOTTOM ON SCREEN LOAD) -->
     <div class="type-line">
       Legendary Creature — Human Bard Wizard
     </div>
 
     <!-- RULES -->
-
     <section class="rules">
-
       <div class="rules-wrap">
 
         <div class="keyword">
@@ -581,161 +576,89 @@ a{
 
         <div class="ability">
           Whenever a non token creature you control attacks, you may pay 1 mana.
-			If you do, put 1/1 AI Robot creature token into play tapped &amp; attacking.
+          If you do, put 1/1 AI Robot creature token into play tapped &amp; attacking.
         </div>
 
         <!-- PROJECTS -->
-<!-- =================================
-     PROJECTS SECTION UPDATED
-================================= -->
+        <div class="project">
+          <a class="project-link" href="https://sariboto.com" target="_blank">
+            <div class="project-icon">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+          </a>
+          <div class="project-content">
+            <a class="project-link" href="https://sariboto.com" target="_blank">
+              <div class="project-title">Boto</div>
+            </a>
+            <a class="project-link" href="https://sariboto.com" target="_blank">
+              <div class="project-text">
+                Trained &amp; tuned AI models focused on creative assistance,
+                automation, streaming interaction, and experimental personalities.
+                Modular agents designed for local deployment and future co-hosting.
+              </div>
+            </a>
+          </div>
+        </div>
 
-<div class="project">
-	<!-- Icon -->
-	<a class="project-link" href="https://sariboto.com" target="_blank">
-  		<div class="project-icon">
-    		<i class="fa-solid fa-robot"></i>
-  		</div>
-	</a>
-	<!-- Content -->
-  	<div class="project-content">
-	<!-- Title -->
-	<a class="project-link" href="https://sariboto.com" target="_blank">
-	   		<div class="project-title">Boto</div>
-	  	</a>
-		<!-- Desc -->
-	<a class="project-link" href="https://sariboto.com" target="_blank">
-    		<div class="project-text">
-      		Trained &amp; tuned AI models focused on creative assistance,
-      		automation, streaming interaction, and experimental personalities.
-      		Modular agents designed for local deployment and future co-hosting.
-    		</div>
-		</a>
-  </div>
-</div>
+        <div class="project">
+          <a class="project-link" href="https://git.sariboto.com" target="_blank">
+            <div class="project-icon">
+              <i class="fa-solid fa-code"></i>
+            </div>
+          </a>
+          <div class="project-content">
+            <a class="project-link" href="https://git.sariboto.com" target="_blank">
+              <div class="project-title">Code</div>
+            </a>
+            <a class="project-link" href="https://git.sariboto.com" target="_blank">
+              <div class="project-text">
+                Git-powered archive of code, hacks, tools, automation scripts,
+                prototypes, Linux experiments, AI workflows, and digital utility
+                systems built under the Sarimoko ecosystem.
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <div class="project">
+          <a class="project-link" href="https://show.sarimoko.com" target="_blank">
+            <div class="project-icon">
+              <i class="fa-solid fa-film"></i>
+            </div>
+          </a>
+          <div class="project-content">
+            <a class="project-link" href="https://show.sarimoko.com" target="_blank">
+              <div class="project-title">Show</div>
+            </a>
+            <a class="project-link" href="https://show.sarimoko.com" target="_blank">
+              <div class="project-text">
+                Unified live transmission split between the workshop and the stage: Twitch features the grit of design and real-time testing, while YouTube serves as the spectacle for high-production masterpieces.
+              </div>
+            </a>
+          </div>
+        </div>
 
-<div class="project">
-	<!-- Icon -->
-	<a class="project-link" href="https://git.sariboto.com" target="_blank">
-  	<div class="project-icon">
-    	<i class="fa-solid fa-code"></i>
-  	</div>
-	</a>
-	<!-- Content -->
-  <div class="project-content">
-	<!-- Title -->
-	<a class="project-link" href="https://git.sariboto.com" target="_blank">
-    <div class="project-title">
-      Code
-    </div>
-	  </a>
-
-	<a class="project-link" href="https://git.sariboto.com" target="_blank">
-    <div class="project-text">
-      Git-powered archive of code, hacks, tools, automation scripts,
-      prototypes, Linux experiments, AI workflows, and digital utility
-      systems built under the Sarimoko ecosystem.
-    </div>
-	  </a>
-  </div>
-</div>
-		  
-<div class="project">
-	<!-- Icon -->
-	<a class="project-link" href="https://show.sarimoko.com" target="_blank">
-  	<div class="project-icon">
-    	<i class="fa-solid fa-film"></i>
-  	</div>
-	</a>
-	<!-- Content -->
-  <div class="project-content">
-	<!-- Title -->
-	<a class="project-link" href="https://show.sarimoko.com" target="_blank">
-    <div class="project-title">
-      Show
-    </div>
-	  </a>
-
-	<a class="project-link" href="https://show.sarimoko.com" target="_blank">
-    <div class="project-text">
-		Unified live transmission split between the workshop and the stage: Twitch features the grit of design and real-time testing, while YouTube serves as the spectacle for high-production masterpieces.
-    </div>
-	  </a>
-  </div>
-</div>
-		  
-<!--
-<div class="project">
-
-  <div class="project-icon">
-    <i class="fa-solid fa-satellite-dish"></i>
-  </div>
-
-  <div class="project-content">
-
-    <div class="project-title">
-      Show
-    </div>
-
-    <div class="project-text">
-      Multimedia broadcast experiments combining livestreams,
-      music production, visual psychedelia, storytelling,
-      and interactive internet culture into a unified creator platform.
-    </div>
-
-  </div>
-
-</div>
--->
-<!--
-<div class="project">
-
-  <div class="project-icon">
-    <i class="fa-solid fa-network-wired"></i>
-  </div>
-
-  <div class="project-content">
-
-    <div class="project-title">
-      Yoho
-    </div>
-
-    <div class="project-text">
-      Experimental network of darkweb tools, AI systems,
-      and digital identities designed to connect: creativity,
-      technology, and community into one evolving universe.
-    </div>
-
-  </div>
-
-</div>
--->
         <!-- FLAVOR -->
-
         <div class="flavor">
           “I see portals of possibility where others see reality.”
         </div>
 
       </div>
-
     </section>
 
     <!-- FOOTER -->
-
     <div class="footer">
-
       <div class="footer-left">
         087/777 • &copy; <span id="year"></span> • Sarimoko • <a href="mailto:travis@sarimoko.com">💌</a>
       </div>
-
       <div class="pt">
         8 / 7
       </div>
-
     </div>
 
   </div>
-
 </div>
+
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
